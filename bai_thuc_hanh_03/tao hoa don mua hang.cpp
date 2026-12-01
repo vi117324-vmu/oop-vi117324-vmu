@@ -22,10 +22,10 @@ NguoiBan::NguoiBan(){
 void NguoiBan::nhap(){
 	cout<<"Nhap vao ho ten: ";
 	getline(cin >> ws, HoTen);
-	cout<<"Nhap vao ma nguoi ban: "; cin>> MaNguoiBan;
+	cout<<"Nhap vao ma nguoi ban: "; cin >> MaNguoiBan;
 	cout<<"Nhap vao dia chi: ";
 	getline(cin >> ws, DiaChi);
-	cout<<"Nhap vao ma so thue: "; cin>> MaSoThue;
+	cout<<"Nhap vao ma so thue: "; cin >> MaSoThue;
 }
 void NguoiBan::in(){
 	cout<<"Ho ten nguoi ban: " << HoTen;
