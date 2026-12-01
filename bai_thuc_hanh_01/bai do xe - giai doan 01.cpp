@@ -45,19 +45,9 @@ double phuongtien::tinhphi() const {
         caodiem = true;
     }
     double phi = 0.0;
-    if (tgdo <= 2) {
-        if (caodiem) {
-            phi = tgdo * (gia * 1.3);
-        } else {
-            phi = tgdo * (gia * 0.95);
-        }
-    } else {
-        if (caodiem) {
-            phi = 2 * (gia * 1.3);
-        } else {
-            phi = 2 * (gia * 0.95);
-        }
-        phi = phi + (tgdo - 2) * (gia * 0.9);
+    for (int h = 0; h < tg_do; ++h) {
+        if (h < 2) tong += gia * (cao_diem ? 1.30 : 0.95);
+        else       tong += gia * 0.90;
     }
     return phi;
 }
@@ -65,7 +55,7 @@ void phuongtien::hienthi() const {
     cout << "  Ma xe: " << maxe 
          << " | Loai: " << loaixe 
          << " | Gio vao: " << giovao 
-         << " | Tg do: " << tgdo 
+         << " | Thoi gian do: " << tgdo 
          << " | Phi: " << tinhphi() << "$" << endl;
 }
 class baixe {
@@ -78,6 +68,7 @@ private:
 public:
     baixe();
     baixe(int ma, char kt);
+
     int layma() const;
     bool them(phuongtien v);
     bool xoa(int maxe);
@@ -87,7 +78,7 @@ public:
 };
 baixe::baixe() {
     mabai = 0;
-    kichthuoc = ' ';
+    kichthuoc = '';
     co1 = false;
     co2 = false;
     co3 = false;
