@@ -1,7 +1,7 @@
 #include<iostream>
 #include<string>
 using namespace std;
-
+class HoaDon;
 class NguoiBan{
 		string HoTen;
 		int MaNguoiBan;
@@ -11,6 +11,7 @@ class NguoiBan{
 		NguoiBan();
 		void nhap();
 		void in();
+		friend class HoaDon;
 };
 
 NguoiBan::NguoiBan(){
@@ -22,10 +23,10 @@ NguoiBan::NguoiBan(){
 void NguoiBan::nhap(){
 	cout<<"Nhap vao ho ten: ";
 	getline(cin >> ws, HoTen);
-	cout<<"Nhap vao ma nguoi ban: "; cin >> MaNguoiBan;
+	cout<<"Nhap vao ma nguoi ban: "; cin>> MaNguoiBan;
 	cout<<"Nhap vao dia chi: ";
 	getline(cin >> ws, DiaChi);
-	cout<<"Nhap vao ma so thue: "; cin >> MaSoThue;
+	cout<<"Nhap vao ma so thue: "; cin>> MaSoThue;
 }
 void NguoiBan::in(){
 	cout<<"Ho ten nguoi ban: " << HoTen;
@@ -43,6 +44,7 @@ class NguoiMua{
 		NguoiMua();
 		void nhap();
 		void in();
+	friend class HoaDon;
 };
 NguoiMua::NguoiMua(){
 	MaNguoiMua = 0;
@@ -76,6 +78,7 @@ class MatHang{
 		float ThanhTien(){
 			return SoLuong * DonGia;
 		}
+	friend class HoaDon;
 };
 MatHang::MatHang(){
 	TenHang = "";
@@ -108,19 +111,48 @@ class HoaDon{
 		void nhap();
 		void in();
 		double TongTien();
+		void sapxep();
+		void timkiem(string TenCanTim);
 };
 
 HoaDon::HoaDon(){
 	SoLoaiHang = 0;
 	a = NULL;
 }
-
 double HoaDon::TongTien() {
     double tong = 0;
     for (int i = 0; i < SoLoaiHang; i++) {
         tong += a[i].ThanhTien();
     }
     return tong;
+}
+void HoaDon::sapxep() {
+    for (int i = 0; i < SoLoaiHang - 1; i++) {
+        for (int j = i + 1; j < SoLoaiHang; j++) {
+            if (a[i].TenHang > a[j].TenHang) {
+                MatHang temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+}
+void HoaDon::timkiem(string TenCanTim) {
+    bool timthay = false;
+    cout << "\n========== KET QUA TIM KIEM ==========\n";
+    cout << "Tim kiem mat hang: \"" << TenCanTim << "\"\n";
+    
+    for (int i = 0; i < SoLoaiHang; i++) {
+        if (a[i].TenHang == TenCanTim) {
+            cout << "SP " << i + 1 << ": ";
+            a[i].in();
+            timthay = true;
+        }
+    }
+    
+    if (!timthay) {
+        cout << "-> Khong tim thay mat hang nao co ten \"" << TenCanTim << "\" trong hoa don.\n";
+    }
 }
 void HoaDon::nhap(){
 	cout << "THONG TIN NGUOI BAN\n";
@@ -137,12 +169,12 @@ void HoaDon::nhap(){
     }
 }
 void HoaDon::in(){
-	cout << "\n================ HOA DON ================\n";
+	cout << "\n============== HOA DON ===============\n";
 	cout <<"THONG TIN NGUOI BAN:\n";
 	x.in();
 	cout <<"\nTHONG TIN NGUOI MUA:\n";
 	y.in();
-	cout << "\n---------------- DANH SACH MAT HANG ----------------\n";
+	cout << "\nDANH SACH MAT HANG:\n";
 	for(int i=0; i < SoLoaiHang; i++){		
 		cout << "SP " << i + 1 << ": ";
 		a[i].in();
@@ -152,7 +184,11 @@ void HoaDon::in(){
 int main(){
 	HoaDon hd;
     hd.nhap();
+    hd.sapxep();
     hd.in();
+    string TenCanTim;
+    cout << "\nNhap ten mat hang can tim: ";
+    getline(cin >> ws, TenCanTim);
+    hd.timkiem(TenCanTim);
     return 0;
 }
-
