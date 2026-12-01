@@ -2,6 +2,7 @@
 #include<string>
 using namespace std;
 class HoaDon;
+
 class NguoiBan{
 		string HoTen;
 		int MaNguoiBan;
@@ -23,10 +24,10 @@ NguoiBan::NguoiBan(){
 void NguoiBan::nhap(){
 	cout<<"Nhap vao ho ten: ";
 	getline(cin >> ws, HoTen);
-	cout<<"Nhap vao ma nguoi ban: "; cin>> MaNguoiBan;
+	cout<<"Nhap vao ma nguoi ban: "; cin >> MaNguoiBan;
 	cout<<"Nhap vao dia chi: ";
 	getline(cin >> ws, DiaChi);
-	cout<<"Nhap vao ma so thue: "; cin>> MaSoThue;
+	cout<<"Nhap vao ma so thue: "; cin >> MaSoThue;
 }
 void NguoiBan::in(){
 	cout<<"Ho ten nguoi ban: " << HoTen;
@@ -66,6 +67,7 @@ void NguoiMua::in(){
 	cout<<" | Dia chi nguoi mua: " << DiaChi;
 	cout<<" | So dien thoai nguoi mua: " << SoDienThoai << endl;
 }
+
 class MatHang{
 		string TenHang;
 		int SoLuong;
@@ -101,6 +103,7 @@ void MatHang::in(){
 	cout<<" | Don vi tinh: " << DonViTinh;
 	cout<<" | Thanh tien: " << ThanhTien() << endl;
 }
+
 class HoaDon{
 		NguoiBan x;
 		NguoiMua y;
@@ -114,7 +117,6 @@ class HoaDon{
 		void sapxep();
 		void timkiem(string TenCanTim);
 };
-
 HoaDon::HoaDon(){
 	SoLoaiHang = 0;
 	a = NULL;
